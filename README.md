@@ -1,4 +1,4 @@
-# Shopkart Plus - Flipkart-Style E-commerce Website
+# Shopkart Plus - E-commerce Website
 
 Shopkart Plus is a high-fidelity e-commerce platform built with Flask, designed to replicate the elite user experience and visual parity of Flipkart. It features a robust product catalog, advanced user features, and a seamless checkout flow.
 
