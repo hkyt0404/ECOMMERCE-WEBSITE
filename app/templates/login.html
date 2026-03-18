@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="flex items-center justify-center min-h-[70vh]">
+        <div class="bg-white flex w-full max-w-4xl shadow-lg rounded-sm overflow-hidden h-[450px]">
+            <!-- Sidebar -->
+            <div class="flipkart-blue w-1/3 p-10 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-white text-3xl font-bold mb-4">Login</h2>
+                    <p class="text-gray-200 text-lg">Get access to your Orders, Wishlist and Recommendations</p>
+                </div>
+                <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" alt="Login Image" class="w-full">
+            </div>
+            <!-- Form -->
+            <div class="w-2/3 p-10 flex flex-col">
+                <form method="POST" action="" class="flex-grow">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-6 relative">
+                        {{ form.email.label(class="hidden") }}
+                        {% if form.email.errors %}
+                            {{ form.email(class="w-full border-b border-red-500 py-2 focus:outline-none placeholder-gray-400 text-sm", placeholder="Enter Email/Mobile number") }}
+                            <div class="text-red-500 text-[10px] absolute -bottom-4">
+                                {% for error in form.email.errors %}
+                                    <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            {{ form.email(class="w-full border-b border-gray-300 py-2 focus:border-blue-500 focus:outline-none placeholder-gray-400 text-sm", placeholder="Enter Email/Mobile number") }}
+                        {% endif %}
+                    </div>
+                    <div class="mb-6 relative">
+                        {{ form.password.label(class="hidden") }}
+                        {% if form.password.errors %}
+                            {{ form.password(class="w-full border-b border-red-500 py-2 focus:outline-none placeholder-gray-400 text-sm", placeholder="Enter Password") }}
+                            <div class="text-red-500 text-[10px] absolute -bottom-4">
+                                {% for error in form.password.errors %}
+                                    <span>{{ error }}</span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            {{ form.password(class="w-full border-b border-gray-300 py-2 focus:border-blue-500 focus:outline-none placeholder-gray-400 text-sm", placeholder="Enter Password") }}
+                        {% endif %}
+                    </div>
+                    <div class="flex items-center mb-6">
+                        {{ form.remember(class="mr-2") }}
+                        {{ form.remember.label(class="text-xs text-gray-500") }}
+                    </div>
+                    <p class="text-[10px] text-gray-500 mb-6">By continuing, you agree to Shopkart's <a href="#" class="text-blue-500 hover:underline">Terms of Use</a> and <a href="#" class="text-blue-500 hover:underline">Privacy Policy</a>.</p>
+                    <div class="mb-6">
+                        {{ form.submit(class="w-full flipkart-yellow text-white py-3 rounded-sm font-semibold text-sm shadow-sm hover:shadow-md cursor-pointer transition-shadow") }}
+                    </div>
+                </form>
+                <div class="text-center">
+                    <a href="{{ url_for('auth.register') }}" class="text-blue-500 font-semibold text-sm hover:underline">New to Shopkart? Create an account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

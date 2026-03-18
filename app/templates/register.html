@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+    <div class="flex items-center justify-center min-h-[80vh] py-12 bg-gray-100">
+        <div class="bg-white flex w-full max-w-4xl shadow-md rounded-sm overflow-hidden min-h-[520px]">
+            <!-- Flipkart Exact Sidebar -->
+            <div class="w-2/5 p-10 flex flex-col bg-[#2874f0] relative overflow-hidden">
+                <div class="z-10 relative">
+                    <h2 class="text-white text-3xl font-bold mb-4">Looks like you're new here!</h2>
+                    <p class="text-[#dbdbdb] text-lg font-medium leading-relaxed">Sign up with your details to get started</p>
+                </div>
+                
+                <div class="mt-auto z-10 relative">
+                    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" alt="Register Image" class="w-full opacity-90">
+                </div>
+            </div>
+
+            <!-- Flipkart Exact Form -->
+            <div class="w-3/5 p-12 flex flex-col bg-white">
+                <form method="POST" action="" class="space-y-8 flex-grow">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="space-y-10">
+                        <div class="relative group">
+                            {{ form.username(class="w-full border-b border-gray-300 py-1 focus:border-[#2874f0] focus:outline-none placeholder-transparent text-sm peer transition-all bg-transparent text-gray-800", placeholder="Username") }}
+                            <label class="absolute left-0 -top-3.5 text-gray-400 text-xs transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-1 peer-focus:-top-3.5 peer-focus:text-[#2874f0] peer-focus:text-xs cursor-text">Enter Username</label>
+                            {% if form.username.errors %}
+                                <div class="text-[#fb641b] text-[10px] mt-1">
+                                    {% for error in form.username.errors %}<span>{{ error }}</span>{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="relative group">
+                            {{ form.email(class="w-full border-b border-gray-300 py-1 focus:border-[#2874f0] focus:outline-none placeholder-transparent text-sm peer transition-all bg-transparent text-gray-800", placeholder="Email") }}
+                            <label class="absolute left-0 -top-3.5 text-gray-400 text-xs transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-1 peer-focus:-top-3.5 peer-focus:text-[#2874f0] peer-focus:text-xs cursor-text">Enter Email</label>
+                            {% if form.email.errors %}
+                                <div class="text-[#fb641b] text-[10px] mt-1">
+                                    {% for error in form.email.errors %}<span>{{ error }}</span>{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="relative group">
+                            {{ form.password(class="w-full border-b border-gray-300 py-1 focus:border-[#2874f0] focus:outline-none placeholder-transparent text-sm peer transition-all bg-transparent text-gray-800", placeholder="Password") }}
+                            <label class="absolute left-0 -top-3.5 text-gray-400 text-xs transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-1 peer-focus:-top-3.5 peer-focus:text-[#2874f0] peer-focus:text-xs cursor-text">Enter Password</label>
+                            {% if form.password.errors %}
+                                <div class="text-[#fb641b] text-[10px] mt-1">
+                                    {% for error in form.password.errors %}<span>{{ error }}</span>{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="relative group">
+                            {{ form.confirm_password(class="w-full border-b border-gray-300 py-1 focus:border-[#2874f0] focus:outline-none placeholder-transparent text-sm peer transition-all bg-transparent text-gray-800", placeholder="Confirm") }}
+                            <label class="absolute left-0 -top-3.5 text-gray-400 text-xs transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-1 peer-focus:-top-3.5 peer-focus:text-[#2874f0] peer-focus:text-xs cursor-text">Confirm Password</label>
+                            {% if form.confirm_password.errors %}
+                                <div class="text-[#fb641b] text-[10px] mt-1">
+                                    {% for error in form.confirm_password.errors %}<span>{{ error }}</span>{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="pt-6 space-y-4">
+                        <p class="text-[10px] text-gray-500 leading-normal">By continuing, you agree to Shopkart's <a href="#" class="text-[#2874f0]">Terms of Use</a> and <a href="#" class="text-[#2874f0]">Privacy Policy</a>.</p>
+                        <button type="submit" class="w-full bg-[#fb641b] text-white py-3.5 rounded-sm font-bold text-sm shadow-sm hover:bg-[#e65c19] transition-all uppercase cursor-pointer">
+                            CONTINUE
+                        </button>
+                        <a href="{{ url_for('auth.login') }}" class="block w-full text-center bg-white text-[#2874f0] py-3.5 rounded-sm font-bold text-sm shadow-[0_2px_4px_rgba(0,0,0,0.1)] border border-gray-100 uppercase hover:bg-gray-50">
+                            Existing User? Log in
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.2s ease-in-out 0s 2; }
+    </style>
+
+    <style>
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake { animation: shake 0.2s ease-in-out 0s 2; }
+    </style>
+{% endblock %}

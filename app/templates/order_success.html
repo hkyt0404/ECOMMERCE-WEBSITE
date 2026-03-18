@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-gray-100 min-h-screen py-12">
+    <div class="container mx-auto px-4">
+        <div class="bg-white max-w-4xl mx-auto shadow-2xl rounded-sm overflow-hidden border">
+            <!-- Order Success Banner -->
+            <div class="bg-green-600 p-12 text-center text-white relative overflow-hidden">
+                <div class="z-10 relative">
+                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6 backdrop-blur-md animate-bounce">
+                        <i class="fas fa-check text-4xl"></i>
+                    </div>
+                    <h1 class="text-4xl font-black uppercase tracking-tighter mb-2 italic">Order Placed Successfully!</h1>
+                    <p class="text-green-50 text-lg font-medium opacity-90">Thank you for shopping with <span class="font-black italic">Shopkart<span class="text-yellow-400">+</span></span></p>
+                </div>
+                
+                <!-- Background Decoration -->
+                <div class="absolute -bottom-10 -left-10 w-48 h-48 bg-white/10 rounded-full blur-3xl"></div>
+                <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-400/10 rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="p-12 space-y-12">
+                <!-- Order ID & Tracking Number -->
+                <div class="flex flex-col md:flex-row justify-between items-center gap-6 pb-12 border-b border-gray-100">
+                    <div class="space-y-1">
+                        <p class="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em]">Order Number</p>
+                        <h3 class="text-xl font-black text-gray-900 uppercase tracking-tighter">#SK{{ order.id }}</h3>
+                    </div>
+                    <div class="text-center md:text-right space-y-1">
+                        <p class="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em]">Order Date</p>
+                        <h3 class="text-lg font-black text-gray-800 uppercase tracking-tight">{{ order.date_ordered.strftime('%d %b, %Y') }}</h3>
+                    </div>
+                </div>
+
+                <!-- Delivery Stepper (Flipkart Style) -->
+                <div class="py-8 relative">
+                    <div class="flex items-center justify-between relative z-10">
+                        <div class="flex flex-col items-center group">
+                            <div class="w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center shadow-lg border-4 border-white transition-transform group-hover:scale-110">
+                                <i class="fas fa-shopping-bag text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-black text-gray-900 mt-3 uppercase tracking-widest">Ordered</span>
+                            <span class="text-[9px] font-bold text-gray-400 uppercase mt-1">Today</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-lg border-4 border-white transition-transform group-hover:scale-110">
+                                <i class="fas fa-box text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-black text-gray-900 mt-3 uppercase tracking-widest">Packed</span>
+                            <span class="text-[9px] font-bold text-gray-400 uppercase mt-1 italic">Processing</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="w-10 h-10 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center shadow-md border-4 border-white transition-transform group-hover:scale-110">
+                                <i class="fas fa-shipping-fast text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-black text-gray-400 mt-3 uppercase tracking-widest">Shipped</span>
+                            <span class="text-[9px] font-bold text-gray-400 uppercase mt-1">Expected Tomorrow</span>
+                        </div>
+                        <div class="flex flex-col items-center group">
+                            <div class="w-10 h-10 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center shadow-md border-4 border-white transition-transform group-hover:scale-110">
+                                <i class="fas fa-home text-xs"></i>
+                            </div>
+                            <span class="text-[11px] font-black text-gray-400 mt-3 uppercase tracking-widest">Delivered</span>
+                            <span class="text-[9px] font-bold text-gray-400 uppercase mt-1">Coming Soon</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Line -->
+                    <div class="absolute top-[20px] left-[50px] right-[50px] h-[3px] bg-gray-100 -z-0">
+                        <div class="w-1/3 h-full bg-green-600 shadow-[0_0_10px_rgba(22,163,74,0.5)]"></div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-12">
+                    <a href="{{ url_for('main.order_history') }}" class="w-full bg-[#2874f0] text-white py-4 rounded-sm font-black text-sm shadow-xl uppercase tracking-widest hover:bg-blue-700 transition-all active:scale-95 text-center flex items-center justify-center gap-3 group">
+                        <i class="fas fa-list-ul text-xs group-hover:translate-x-1 transition-transform"></i> My Orders
+                    </a>
+                    <a href="{{ url_for('main.home') }}" class="w-full bg-white text-gray-800 py-4 rounded-sm font-black text-sm shadow-md border border-gray-100 uppercase tracking-widest hover:bg-gray-50 transition-all active:scale-95 text-center flex items-center justify-center gap-3">
+                        Continue Shopping <i class="fas fa-shopping-cart text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Price Summary -->
+            <div class="bg-gray-50 p-12 border-t">
+                <div class="max-w-md mx-auto space-y-4">
+                    <div class="flex justify-between text-sm font-bold text-gray-500 uppercase tracking-widest">
+                        <span>Items Subtotal</span>
+                        <span>₹{{ "{:,.0f}".format(order.total_price) }}</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-bold text-gray-500 uppercase tracking-widest">
+                        <span>Delivery Fee</span>
+                        <span class="text-green-600 uppercase">Free</span>
+                    </div>
+                    <div class="border-t border-dashed border-gray-200 pt-6 flex justify-between text-2xl font-black text-gray-900 uppercase tracking-tighter italic">
+                        <span>Total Paid</span>
+                        <span>₹{{ "{:,.0f}".format(order.total_price) }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
